@@ -1,0 +1,68 @@
+﻿@model eticaret_uygula.Dto.CartViewModel
+@{
+    ViewData["Title"] = "Sepet";
+}
+
+<div class="container pt-5">
+    <div class="row">
+        <div class="col-lg-8 table-responsive mb-5">
+            <table class="table table-bordered text-center mb-0">
+                <thead class="bg-secondary text-dark">
+                    <tr>
+                        <th>Ürün</th>
+                        <th>Fiyat</th>
+                        <th>Adet</th>
+                        <th>Toplam</th>
+                        <th>Sil</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.CartItems)
+                    {
+                        <tr>
+                            <td>@item.ProductName</td>
+                            <td>@item.Price ₺</td>
+                            <td>@item.Quantity</td>
+                            <td>@(item.Price* item.Quantity) ₺</td>
+                            <td>
+                                <form asp-action="Remove" method="post" style="display:inline">
+                                    <input type="hidden" name="id" value="@item.ProductId" />
+                                    <button class="btn btn-sm btn-danger">Sil</button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card border-secondary mb-5">
+                <div class="card-header bg-secondary border-0">
+                    <h4 class="m-0">Sepet Özeti</h4>
+                </div>
+                <div class="card-body">
+                    <div class="d-flex justify-content-between mb-3 pt-1">
+                        <h6>Toplam</h6>
+                        <h6>@Model.CartItems.Sum(c => c.Price * c.Quantity) ₺</h6>
+                    </div>
+
+                    <!-- Ödeme Formu -->
+                    <form method="post" asp-action="Checkout">
+                        <div class="mb-3">
+                            <label>Ödeme Yöntemi</label>
+                            <select name="paymentMethod" class="form-control" required>
+                                <option value="Kredi Kartı">Kredi Kartı</option>
+                                <option value="Havale/EFT">Havale/EFT</option>
+                                <option value="Kapıda Ödeme">Kapıda Ödeme</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-block btn-primary my-3 py-3">
+                            Ödemeyi Tamamla
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
